@@ -7,7 +7,7 @@
   <meta name="description" content="오리온 유니버스 킹덤 — 익숙한 과자에서 시작되는 새로운 우주 모험" />
   <title>오리온 유니버스 킹덤</title>
   <link rel="stylesheet" href="styles.css?v=8" />
-  <link rel="stylesheet" href="premium.css?v=13" />
+  <link rel="stylesheet" href="premium.css?v=14" />
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 이동</a>
@@ -84,10 +84,16 @@
         </div>
         <div class="adventure-preview">
           <h3 id="adventure-preview-title">고래밥 미리보기</h3>
-          <video aria-labelledby="adventure-preview-title" width="405" height="720" muted loop playsinline preload="metadata">
-            <source src="assets/goraebap-preview-v2.mp4" type="video/mp4" />
-            브라우저에서 재생할 수 없다면 <a href="assets/goraebap-preview-v2.mp4">고래밥 영상 파일을 열어보세요.</a>
-          </video>
+          <div class="adventure-video-track" id="adventure-video-track" tabindex="0" role="group" aria-labelledby="adventure-preview-title">
+            <video aria-label="고래밥 미리보기 1" src="assets/goraebap-preview-v2.mp4" width="405" height="720" muted loop playsinline preload="metadata"></video>
+            <video aria-label="고래밥 미리보기 2" src="assets/goraebap-preview-23.mp4" width="405" height="720" muted loop playsinline preload="metadata"></video>
+            <video aria-label="고래밥 미리보기 3" src="assets/goraebap-preview-24.mp4" width="405" height="720" muted loop playsinline preload="metadata"></video>
+          </div>
+          <div class="adventure-video-picker" role="group" aria-label="미리보기 영상 선택">
+            <button type="button" aria-label="첫 번째 영상" aria-controls="adventure-video-track" aria-pressed="true">1</button>
+            <button type="button" aria-label="두 번째 영상" aria-controls="adventure-video-track" aria-pressed="false">2</button>
+            <button type="button" aria-label="세 번째 영상" aria-controls="adventure-video-track" aria-pressed="false">3</button>
+          </div>
         </div>
       </div>
     </section>
@@ -148,6 +154,6 @@
 
 
 
-  <script src="script.js?v=9"></script>
+  <script src="script.js?v=10"></script>
 </body>
 </html>

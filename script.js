@@ -58,30 +58,82 @@ const revealObserver = new IntersectionObserver((entries) => {
 
 document.querySelectorAll('.reveal').forEach((element) => revealObserver.observe(element));
 
-const previewVideo = document.querySelector('.adventure-preview video');
+const previewTrack = document.querySelector('.adventure-video-track');
 
-if (previewVideo) {
+if (previewTrack) {
+  const videos = [...previewTrack.querySelectorAll('video')];
+  const buttons = [...document.querySelectorAll('.adventure-video-picker button')];
   const mobileLayout = window.matchMedia('(max-width: 700px)');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const visibleThreshold = 0.01;
   let videoInView = false;
+  let activeIndex = 0;
+  let mouseDrag = null;
 
   function updatePreviewPlayback() {
-    if (mobileLayout.matches && (!videoInView || document.hidden)) {
-      previewVideo.pause();
-      return;
-    }
-
-    previewVideo.play().catch(() => {
-      // The browser may block autoplay, or scrolling may interrupt playback.
+    const canPlay = !document.hidden && (!mobileLayout.matches || videoInView);
+    videos.forEach((video, index) => {
+      if (canPlay && index === activeIndex) {
+        video.play().catch(() => {
+          // Autoplay can be blocked or interrupted by scrolling.
+        });
+      } else {
+        video.pause();
+      }
     });
   }
 
+  function showPreview(index) {
+    const target = Math.max(0, Math.min(index, videos.length - 1));
+    previewTrack.scrollTo({
+      left: target * previewTrack.clientWidth,
+      behavior: reducedMotion.matches ? 'instant' : 'smooth',
+    });
+  }
+
+  previewTrack.addEventListener('scroll', () => {
+    const index = Math.round(previewTrack.scrollLeft / previewTrack.clientWidth);
+    if (index === activeIndex || !videos[index]) return;
+    activeIndex = index;
+    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+    updatePreviewPlayback();
+  }, { passive: true });
+
+  buttons.forEach((button, index) => button.addEventListener('click', () => showPreview(index)));
+  previewTrack.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    showPreview(activeIndex + (event.key === 'ArrowRight' ? 1 : -1));
+  });
+
+  previewTrack.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    mouseDrag = { x: event.clientX, scrollLeft: previewTrack.scrollLeft, index: activeIndex };
+    previewTrack.classList.add('is-dragging');
+    previewTrack.setPointerCapture(event.pointerId);
+  });
+  previewTrack.addEventListener('pointermove', event => {
+    if (mouseDrag) previewTrack.scrollLeft = mouseDrag.scrollLeft + mouseDrag.x - event.clientX;
+  });
+
+  function finishDrag(event) {
+    if (!mouseDrag) return;
+    const distance = mouseDrag.x - event.clientX;
+    const destination = event.type === 'pointerup' && Math.abs(distance) > 40
+      ? mouseDrag.index + Math.sign(distance) : activeIndex;
+    mouseDrag = null;
+    previewTrack.classList.remove('is-dragging');
+    showPreview(destination);
+  }
+
+  previewTrack.addEventListener('pointerup', finishDrag);
+  previewTrack.addEventListener('pointercancel', finishDrag);
   const videoObserver = new IntersectionObserver(([entry]) => {
     videoInView = entry.intersectionRatio >= visibleThreshold;
     updatePreviewPlayback();
   }, { threshold: visibleThreshold });
 
-  videoObserver.observe(previewVideo);
+  videoObserver.observe(previewTrack);
   mobileLayout.addEventListener('change', updatePreviewPlayback);
   document.addEventListener('visibilitychange', updatePreviewPlayback);
   updatePreviewPlayback();

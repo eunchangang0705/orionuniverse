@@ -20,14 +20,43 @@
   font-size: clamp(18px, 2vw, 24px);
   font-weight: 800;
 }
-.adventure-preview video {
+.adventure-video-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: 12px;
+  background: #101426;
+  cursor: grab;
+}
+.adventure-video-track::-webkit-scrollbar { display: none; }
+.adventure-video-track.is-dragging { scroll-snap-type: none; cursor: grabbing; }
+.adventure-video-track video {
   display: block;
+  flex: 0 0 100%;
+  min-width: 0;
   width: 100%;
   height: auto;
   aspect-ratio: 9 / 16;
   object-fit: contain;
-  border-radius: 12px;
-  background: #101426;
+  scroll-snap-align: start;
+  pointer-events: none;
+}
+.adventure-video-picker { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+.adventure-video-picker button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--stroke);
+  border-radius: 50%;
+  background: #fff;
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+}
+.adventure-video-picker button[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
 }
 @media (max-width: 700px) {
   .adventure-media { grid-template-columns: minmax(0, 1fr); }
