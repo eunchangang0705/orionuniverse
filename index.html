@@ -7,7 +7,7 @@
   <meta name="description" content="오리온 유니버스 킹덤 — 익숙한 과자에서 시작되는 새로운 우주 모험" />
   <title>오리온 유니버스 킹덤</title>
   <link rel="stylesheet" href="styles.css?v=8" />
-  <link rel="stylesheet" href="premium.css?v=15" />
+  <link rel="stylesheet" href="premium.css?v=16" />
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 이동</a>
@@ -91,8 +91,13 @@
             <video aria-label="고래밥 미리보기 4" src="assets/goraebap-preview-24.mp4" width="405" height="720" muted playsinline preload="metadata"></video>
             <video aria-label="고래밥 미리보기 5" src="assets/goraebap-preview-25.mp4" width="406" height="720" muted playsinline preload="metadata"></video>
           </div>
-          <input class="adventure-video-range" type="range" min="0" max="4" step="1" value="0"
-            aria-label="미리보기 영상 선택" aria-valuetext="영상 1 / 5" aria-controls="adventure-video-track" />
+          <div class="adventure-video-buttons" role="group" aria-label="미리보기 영상 선택">
+            <button type="button" aria-label="영상 1" aria-pressed="true" aria-controls="adventure-video-track">1</button>
+            <button type="button" aria-label="영상 2" aria-pressed="false" aria-controls="adventure-video-track">2</button>
+            <button type="button" aria-label="영상 3" aria-pressed="false" aria-controls="adventure-video-track">3</button>
+            <button type="button" aria-label="영상 4" aria-pressed="false" aria-controls="adventure-video-track">4</button>
+            <button type="button" aria-label="영상 5" aria-pressed="false" aria-controls="adventure-video-track">5</button>
+          </div>
         </div>
       </div>
     </section>
@@ -153,6 +158,6 @@
 
 
 
-  <script src="script.js?v=13"></script>
+  <script src="script.js?v=14"></script>
 </body>
 </html>

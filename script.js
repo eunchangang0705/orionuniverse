@@ -62,13 +62,12 @@ const previewTrack = document.querySelector('.adventure-video-track');
 
 if (previewTrack) {
   const videos = [...previewTrack.querySelectorAll('video')];
-  const previewRange = document.querySelector('.adventure-video-range');
+  const previewButtons = [...document.querySelectorAll('.adventure-video-buttons button')];
   const mobileLayout = window.matchMedia('(max-width: 700px)');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const visibleThreshold = 0.01;
   let videoInView = false;
   let activeIndex = 0;
-  let mouseDrag = null;
 
   function updatePreviewPlayback() {
     const canPlay = !document.hidden && (!mobileLayout.matches || videoInView);
@@ -93,7 +92,7 @@ if (previewTrack) {
 
   videos.forEach((video, index) => {
     video.addEventListener('ended', () => {
-      if (index !== activeIndex || mouseDrag) return;
+      if (index !== activeIndex) return;
       if (document.hidden || (mobileLayout.matches && !videoInView)) return;
       const nextIndex = (index + 1) % videos.length;
       showPreview(nextIndex, nextIndex !== 0);
@@ -105,42 +104,21 @@ if (previewTrack) {
     if (index === activeIndex || !videos[index]) return;
     activeIndex = index;
     if (videos[index].ended) videos[index].currentTime = 0;
-    if (previewRange) {
-      previewRange.value = String(index);
-      previewRange.setAttribute('aria-valuetext', `영상 ${index + 1} / ${videos.length}`);
-    }
+    previewButtons.forEach((button, position) => {
+      button.setAttribute('aria-pressed', String(position === index));
+    });
     updatePreviewPlayback();
   }, { passive: true });
 
-  previewRange?.addEventListener('input', () => showPreview(previewRange.valueAsNumber, false));
+  previewButtons.forEach((button, index) => {
+    button.addEventListener('click', () => showPreview(index, false));
+  });
   previewTrack.addEventListener('keydown', event => {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();
     showPreview(activeIndex + (event.key === 'ArrowRight' ? 1 : -1));
   });
 
-  previewTrack.addEventListener('pointerdown', event => {
-    if (event.pointerType !== 'mouse' || event.button !== 0) return;
-    mouseDrag = { x: event.clientX, scrollLeft: previewTrack.scrollLeft, index: activeIndex };
-    previewTrack.classList.add('is-dragging');
-    previewTrack.setPointerCapture(event.pointerId);
-  });
-  previewTrack.addEventListener('pointermove', event => {
-    if (mouseDrag) previewTrack.scrollLeft = mouseDrag.scrollLeft + mouseDrag.x - event.clientX;
-  });
-
-  function finishDrag(event) {
-    if (!mouseDrag) return;
-    const distance = mouseDrag.x - event.clientX;
-    const destination = event.type === 'pointerup' && Math.abs(distance) > 40
-      ? mouseDrag.index + Math.sign(distance) : activeIndex;
-    mouseDrag = null;
-    previewTrack.classList.remove('is-dragging');
-    showPreview(destination);
-  }
-
-  previewTrack.addEventListener('pointerup', finishDrag);
-  previewTrack.addEventListener('pointercancel', finishDrag);
   const videoObserver = new IntersectionObserver(([entry]) => {
     videoInView = entry.intersectionRatio >= visibleThreshold;
     updatePreviewPlayback();

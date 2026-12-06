@@ -22,15 +22,11 @@
 }
 .adventure-video-track {
   display: flex;
-  overflow-x: auto;
+  overflow: hidden;
   scroll-snap-type: x mandatory;
-  scrollbar-width: none;
   border-radius: 12px;
   background: #101426;
-  cursor: grab;
 }
-.adventure-video-track::-webkit-scrollbar { display: none; }
-.adventure-video-track.is-dragging { scroll-snap-type: none; cursor: grabbing; }
 .adventure-video-track video {
   display: block;
   flex: 0 0 100%;
@@ -42,45 +38,31 @@
   scroll-snap-align: start;
   pointer-events: none;
 }
-.adventure-video-range {
-  appearance: none;
-  -webkit-appearance: none;
-  display: block;
-  width: min(62%, 180px);
-  height: 44px;
+.adventure-video-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+.adventure-video-buttons button {
+  min-width: 44px;
+  min-height: 44px;
   padding: 0;
-  margin: 4px auto 0;
-  background: transparent;
-  cursor: grab;
-  touch-action: pan-y;
+  border: 1px solid #deded9;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink, #18191b);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
 }
-.adventure-video-range:active { cursor: grabbing; }
-.adventure-video-range:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
-.adventure-video-range::-webkit-slider-runnable-track {
-  height: 8px;
-  border-radius: 999px;
-  background: #e3e3df;
-}
-.adventure-video-range::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  width: 44px;
-  height: 20px;
-  margin-top: -6px;
-  border: 0;
-  border-radius: 999px;
+.adventure-video-buttons button:hover { border-color: var(--red); }
+.adventure-video-buttons button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.adventure-video-buttons button[aria-pressed="true"] {
+  border-color: var(--red);
   background: var(--red);
-}
-.adventure-video-range::-moz-range-track {
-  height: 8px;
-  border-radius: 999px;
-  background: #e3e3df;
-}
-.adventure-video-range::-moz-range-thumb {
-  width: 44px;
-  height: 20px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--red);
+  color: #fff;
 }
 @media (max-width: 700px) {
   .adventure-media { grid-template-columns: minmax(0, 1fr); }
