@@ -2,6 +2,36 @@
 .adventure-world-visual { position: relative; width: 100%; border-radius: 5%; overflow: hidden; }
 .adventure-world-visual img { display: block; width: 100%; height: auto; }
 .adventure-world-visual .adventure-world-logo { position: absolute; top: 2.5%; left: 50%; width: 58%; max-width: 720px; height: auto; transform: translateX(-50%); }
+.adventure-media {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+  max-width: 1060px;
+  margin-inline: auto;
+}
+.adventure-preview {
+  width: 100%;
+  max-width: 350px;
+  justify-self: center;
+}
+.adventure-preview h3 {
+  margin: 0 0 12px;
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 800;
+}
+.adventure-preview video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #101426;
+}
+@media (max-width: 700px) {
+  .adventure-media { grid-template-columns: minmax(0, 1fr); }
+}
 .product-game-art { grid-row: 1 / 5; align-self: center; width: 100%; aspect-ratio: 1; overflow: hidden; border-radius: 15%; }
 .product-game-art img { display: block; width: 100%; height: auto; }
 @media (max-width: 600px) { .product-game-art { flex: 0 0 auto; margin-bottom: 24px; } }

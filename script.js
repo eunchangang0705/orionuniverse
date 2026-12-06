@@ -58,6 +58,35 @@ const revealObserver = new IntersectionObserver((entries) => {
 
 document.querySelectorAll('.reveal').forEach((element) => revealObserver.observe(element));
 
+const previewVideo = document.querySelector('.adventure-preview video');
+
+if (previewVideo) {
+  const mobileLayout = window.matchMedia('(max-width: 700px)');
+  const visibleThreshold = 0.01;
+  let videoInView = false;
+
+  function updatePreviewPlayback() {
+    if (mobileLayout.matches && (!videoInView || document.hidden)) {
+      previewVideo.pause();
+      return;
+    }
+
+    previewVideo.play().catch(() => {
+      // The browser may block autoplay, or scrolling may interrupt playback.
+    });
+  }
+
+  const videoObserver = new IntersectionObserver(([entry]) => {
+    videoInView = entry.intersectionRatio >= visibleThreshold;
+    updatePreviewPlayback();
+  }, { threshold: visibleThreshold });
+
+  videoObserver.observe(previewVideo);
+  mobileLayout.addEventListener('change', updatePreviewPlayback);
+  document.addEventListener('visibilitychange', updatePreviewPlayback);
+  updatePreviewPlayback();
+}
+
 const factions = {
   goraebap: {
     index: 'ORION SNACKVERSE', title: '고래밥<br />별바다 탐험대',
