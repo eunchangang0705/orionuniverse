@@ -62,7 +62,7 @@ const previewTrack = document.querySelector('.adventure-video-track');
 
 if (previewTrack) {
   const videos = [...previewTrack.querySelectorAll('video')];
-  const buttons = [...document.querySelectorAll('.adventure-video-picker button')];
+  const previewRange = document.querySelector('.adventure-video-range');
   const mobileLayout = window.matchMedia('(max-width: 700px)');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const visibleThreshold = 0.01;
@@ -83,11 +83,11 @@ if (previewTrack) {
     });
   }
 
-  function showPreview(index) {
+  function showPreview(index, animate = true) {
     const target = Math.max(0, Math.min(index, videos.length - 1));
     previewTrack.scrollTo({
       left: target * previewTrack.clientWidth,
-      behavior: reducedMotion.matches ? 'instant' : 'smooth',
+      behavior: animate && !reducedMotion.matches ? 'smooth' : 'instant',
     });
   }
 
@@ -95,11 +95,14 @@ if (previewTrack) {
     const index = Math.round(previewTrack.scrollLeft / previewTrack.clientWidth);
     if (index === activeIndex || !videos[index]) return;
     activeIndex = index;
-    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+    if (previewRange) {
+      previewRange.value = String(index);
+      previewRange.setAttribute('aria-valuetext', `영상 ${index + 1} / ${videos.length}`);
+    }
     updatePreviewPlayback();
   }, { passive: true });
 
-  buttons.forEach((button, index) => button.addEventListener('click', () => showPreview(index)));
+  previewRange?.addEventListener('input', () => showPreview(previewRange.valueAsNumber, false));
   previewTrack.addEventListener('keydown', event => {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();
