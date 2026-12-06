@@ -93,9 +93,10 @@ if (previewTrack) {
 
   videos.forEach((video, index) => {
     video.addEventListener('ended', () => {
-      if (index !== activeIndex || index === videos.length - 1 || mouseDrag) return;
+      if (index !== activeIndex || mouseDrag) return;
       if (document.hidden || (mobileLayout.matches && !videoInView)) return;
-      showPreview(index + 1);
+      const nextIndex = (index + 1) % videos.length;
+      showPreview(nextIndex, nextIndex !== 0);
     });
   });
 
