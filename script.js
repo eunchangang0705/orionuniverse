@@ -73,7 +73,7 @@ if (previewTrack) {
   function updatePreviewPlayback() {
     const canPlay = !document.hidden && (!mobileLayout.matches || videoInView);
     videos.forEach((video, index) => {
-      if (canPlay && index === activeIndex) {
+      if (canPlay && index === activeIndex && !video.ended) {
         video.play().catch(() => {
           // Autoplay can be blocked or interrupted by scrolling.
         });
@@ -91,10 +91,19 @@ if (previewTrack) {
     });
   }
 
+  videos.forEach((video, index) => {
+    video.addEventListener('ended', () => {
+      if (index !== activeIndex || index === videos.length - 1 || mouseDrag) return;
+      if (document.hidden || (mobileLayout.matches && !videoInView)) return;
+      showPreview(index + 1);
+    });
+  });
+
   previewTrack.addEventListener('scroll', () => {
     const index = Math.round(previewTrack.scrollLeft / previewTrack.clientWidth);
     if (index === activeIndex || !videos[index]) return;
     activeIndex = index;
+    if (videos[index].ended) videos[index].currentTime = 0;
     if (previewRange) {
       previewRange.value = String(index);
       previewRange.setAttribute('aria-valuetext', `영상 ${index + 1} / ${videos.length}`);
