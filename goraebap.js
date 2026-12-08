@@ -41,3 +41,27 @@ document.querySelectorAll('button[data-level]').forEach(button => button.addEven
   document.querySelector('#ship-description').textContent=data.description;
   ['range','cargo','scan'].forEach(key=>{document.querySelector('#'+key+'-label').textContent=data[key];document.querySelector('#'+key+'-meter').value=level;});
 }));
+const gameplayVideo = document.querySelector('.game-start-preview video');
+
+if (gameplayVideo) {
+  const visibleThreshold = 0.01;
+  let gameplayVisible = false;
+
+  function updateGameplayPlayback() {
+    if (gameplayVisible && !document.hidden) {
+      gameplayVideo.play().catch(() => {
+        // The player controls remain available when autoplay is blocked.
+      });
+    } else {
+      gameplayVideo.pause();
+    }
+  }
+
+  const gameplayObserver = new IntersectionObserver(([entry]) => {
+    gameplayVisible = entry.intersectionRatio >= visibleThreshold;
+    updateGameplayPlayback();
+  }, { threshold: visibleThreshold });
+
+  gameplayObserver.observe(gameplayVideo);
+  document.addEventListener('visibilitychange', updateGameplayPlayback);
+}
