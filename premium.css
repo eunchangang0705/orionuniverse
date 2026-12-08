@@ -292,13 +292,6 @@ footer { padding-top: 48px; padding-bottom: 28px; }
 .preview-note { font-size: 11px; line-height: 1.8; color: #777873; margin: 22px 0 0; }
 .section-top { display: flex; justify-content: space-between; gap: 28px; align-items: end; margin-bottom: 44px; }
 .section-top > p { color: var(--muted); font-size: 13px; line-height: 1.85; margin: 0; }
-.mission-section { background: var(--soft); padding-top: 70px; padding-bottom: 80px; }
-.mission-grid { display: grid; grid-template-columns: repeat(3,1fr); list-style: none; padding: 0; margin: 0; }
-.mission-grid li { display: flex; flex-direction: column; padding: 0 32px; border-left: 1px solid #d9d9d0; }
-.mission-grid li:first-child { border: 0; padding-left: 0; }.mission-grid li:last-child { padding-right: 0; }
-.mission-no { display: flex; justify-content: space-between; align-items: center; color: #898a82; font-size: 12px; }.mission-no i { font: normal 40px Georgia,serif; color: var(--red); }
-.mission-grid h3 { font-size: 23px; line-height: 1.45; margin: 30px 0 14px; }.mission-grid p { font-size: 13px; color: var(--muted); line-height: 1.85; margin: 0 0 28px; }
-.mission-grid a { margin-top: auto; font-size: 11px; font-weight: 700; display: flex; justify-content: space-between; }
 .destination-tabs { display: grid; grid-template-columns: repeat(3,1fr); }
 .destination-tabs button { text-align: left; padding: 20px 24px; background: #fff; border: 1px solid var(--stroke); cursor: pointer; font-size: 16px; font-weight: 700; }
 .destination-tabs button + button { border-left: 0; }
@@ -371,7 +364,7 @@ footer { padding-top: 48px; padding-bottom: 28px; }
   .expedition-chart { height: 430px; }.voyage-foot { margin-top: 0; }.back-link { margin-bottom: 30px; }
   .intro-section { grid-template-columns: 1fr; }.intro-story { max-width: 620px; }
   .shipyard-layout { gap: 32px; }.ship-controls h3 { font-size: 23px; }
-  .section-top > p { max-width: 220px; }.mission-grid li { padding: 0 20px; }.mission-grid h3 { font-size: 19px; }
+  .section-top > p { max-width: 220px; }
   .rewards-section { gap: 35px; }.reward-ticket { padding: 22px; margin: 4px; }
 }
 @media (max-width: 600px) {
@@ -391,7 +384,6 @@ footer { padding-top: 48px; padding-bottom: 28px; }
   .voyage-nav { justify-content: flex-start; gap: 27px; padding: 0 22px; }.voyage-nav a { font-size: 11px; padding: 19px 0; }
   .voyage-section { padding: 70px 22px; }.voyage-section h2,.voyage-outro h2 { font-size: 37px; }.intro-story .large-copy { font-size: 20px; }.intro-story > p:not(.large-copy):not(.preview-note) { font-size: 13px; }.game-facts dd { font-size: 11px; }
   .section-top { display: block; margin-bottom: 30px; }.section-top > p { max-width: none; margin-top: 20px; font-size: 12px; }.section-top > p br { display: none; }
-  .mission-grid { grid-template-columns: 1fr; }.mission-grid li,.mission-grid li:first-child,.mission-grid li:last-child { padding: 26px 0; border-left: 0; border-top: 1px solid #d9d9d0; }.mission-grid h3 { margin: 12px 0; font-size: 23px; }.mission-grid p { margin-bottom: 20px; }.mission-no i { font-size: 30px; }
   .destination-tabs button { padding: 14px 9px; font-size: 12px; word-break: keep-all; }.destination-tabs button > span { font-size: 7px; letter-spacing: .07em; }
   .destination-panel { grid-template-columns: 1fr; }.destination-art { min-height: 290px; }.destination-core { width: 145px; height: 145px; font-size: 80px; }.destination-orbit { width: 235px; height: 235px; }.destination-copy { padding: 28px 24px; }.destination-copy h3 { font-size: 29px; }
   .shipyard-layout { grid-template-columns: 1fr; }.ship-blueprint { min-height: 430px; }.ship-drawing { min-height: 320px; }.ship-controls #ship-description { min-height: 0; }.ship-controls h3 { font-size: 25px; }
