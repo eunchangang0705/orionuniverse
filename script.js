@@ -130,6 +130,30 @@ if (previewTrack) {
   updatePreviewPlayback();
 }
 
+const promoVideo = document.querySelector('#goraebap-promo-video');
+
+if (promoVideo) {
+  const promoButtons = [...document.querySelectorAll('.promo-videos [data-video-src]')];
+
+  promoButtons.forEach((button, index) => {
+    button.addEventListener('click', () => {
+      if (promoVideo.getAttribute('src') !== button.dataset.videoSrc) {
+        promoVideo.src = button.dataset.videoSrc;
+        promoVideo.setAttribute('aria-label', `고래밥 홍보 영상 ${index + 1}`);
+        promoButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      }
+      promoVideo.play().catch(() => {
+        // The player controls remain available if playback is blocked.
+      });
+    });
+  });
+
+  const promoObserver = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) promoVideo.pause();
+  });
+  promoObserver.observe(promoVideo);
+}
+
 const factions = {
   goraebap: {
     index: 'ORION SNACKVERSE', title: '고래밥<br />별바다 탐험대',

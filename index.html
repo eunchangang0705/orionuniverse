@@ -7,7 +7,7 @@
   <meta name="description" content="오리온 유니버스 킹덤 — 익숙한 과자에서 시작되는 새로운 우주 모험" />
   <title>오리온 유니버스 킹덤</title>
   <link rel="stylesheet" href="styles.css?v=8" />
-  <link rel="stylesheet" href="premium.css?v=16" />
+  <link rel="stylesheet" href="premium.css?v=18" />
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 이동</a>
@@ -91,7 +91,7 @@
             <video aria-label="고래밥 미리보기 4" src="assets/goraebap-preview-24.mp4" width="405" height="720" muted playsinline preload="metadata"></video>
             <video aria-label="고래밥 미리보기 5" src="assets/goraebap-preview-25.mp4" width="406" height="720" muted playsinline preload="metadata"></video>
           </div>
-          <div class="adventure-video-buttons" role="group" aria-label="미리보기 영상 선택">
+          <div class="adventure-video-buttons video-picker" role="group" aria-label="미리보기 영상 선택">
             <button type="button" aria-label="영상 1" aria-pressed="true" aria-controls="adventure-video-track">1</button>
             <button type="button" aria-label="영상 2" aria-pressed="false" aria-controls="adventure-video-track">2</button>
             <button type="button" aria-label="영상 3" aria-pressed="false" aria-controls="adventure-video-track">3</button>
@@ -137,6 +137,19 @@
       </div>
     </section>
 
+    <section class="promo-videos" aria-labelledby="promo-videos-title">
+      <h2 id="promo-videos-title">고래밥 홍보 영상</h2>
+      <div class="promo-videos-player">
+        <video id="goraebap-promo-video" src="assets/goraebap-promo-1.mp4" width="405" height="720"
+          controls playsinline preload="metadata" aria-label="고래밥 홍보 영상 1"></video>
+        <div class="video-picker" role="group" aria-label="홍보 영상 선택">
+          <button type="button" data-video-src="assets/goraebap-promo-1.mp4" aria-controls="goraebap-promo-video" aria-label="홍보 영상 1" aria-pressed="true">1</button>
+          <button type="button" data-video-src="assets/goraebap-promo-2.mp4" aria-controls="goraebap-promo-video" aria-label="홍보 영상 2" aria-pressed="false">2</button>
+          <button type="button" data-video-src="assets/goraebap-promo-3.mp4" aria-controls="goraebap-promo-video" aria-label="홍보 영상 3" aria-pressed="false">3</button>
+        </div>
+      </div>
+    </section>
+
     <section class="cta" aria-labelledby="cta-title">
       <div class="cta-symbol" aria-hidden="true">O</div>
       <div class="reveal">
@@ -158,6 +171,6 @@
 
 
 
-  <script src="script.js?v=14"></script>
+  <script src="script.js?v=15"></script>
 </body>
 </html>
