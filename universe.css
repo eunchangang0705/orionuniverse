@@ -2,7 +2,7 @@
 .story-world { --story-red: #df1530; background: #fff; color: #191a1d; }
 .story-world section { scroll-margin-top: 100px; }
 .story-world .story-label { font-size: .8125rem; font-weight: 700; letter-spacing: .12em; line-height: 1.8; color: var(--story-red); margin: 0 0 24px; }
-.story-world h1,.story-world h2,.story-world h3 { font-family: "Noto Sans KR",sans-serif; font-weight: 900; letter-spacing: -.06em; margin: 0; }
+.story-world h1,.story-world h2,.story-world h3 { font-family: var(--site-font); font-weight: 800; letter-spacing: -.06em; margin: 0; }
 .story-world h2 { font-size: clamp(2rem,4.1vw,3.5rem); line-height: 1.35; }
 .story-world em { font-style: normal; color: var(--story-red); }
 .story-hero { position: relative; display: grid; grid-template-columns: 1.15fr 1fr; gap: 36px; align-items: center; padding: 160px var(--pad) 0; background: #f6f7f8; overflow: hidden; }

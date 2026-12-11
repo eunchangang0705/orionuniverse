@@ -1,4 +1,4 @@
-.about-page .detail-hero-symbol { font-family: "Noto Sans KR",sans-serif; }
+.about-page .detail-hero-symbol { font-family: var(--site-font); }
 .about-adventure { padding-bottom: 0; }
 .about-adventure-description { max-width: 720px; margin: 28px 0 0; color: #696e76; font-size: 16px; line-height: 1.9; }
 .developer-heading { margin-bottom: 40px; }
@@ -11,7 +11,7 @@
 .profile-silhouette::after { content: ""; position: absolute; width: 76px; height: 58px; top: 39px; left: -22px; border-radius: 90px 90px 0 0; background: #d9dde2; }
 .developer-copy { align-self: center; min-width: 0; padding: 12px 24px; }
 .developer-role { margin: 0 0 3px; color: #df1530; font-size: 12px; font-weight: 700; }
-.developer-copy h3 { margin: 0 0 4px; font: 900 20px/1.25 "Noto Sans KR",sans-serif; letter-spacing: -.04em; }
+.developer-copy h3 { margin: 0 0 4px; font: 800 20px/1.25 var(--site-font); letter-spacing: -.04em; }
 .developer-bio { margin: 0; color: #696e76; font-size: 14px; line-height: 1.65; }
 @media(max-width:600px) {
   .developer-grid { gap: 10px; }
